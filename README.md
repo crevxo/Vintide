@@ -26,6 +26,14 @@ open dist/Vintide.app
 
 The first time you open an `.exe`, Vintide downloads a pinned Wine build and checks it before installation. If Rosetta is missing on an Apple Silicon Mac, Vintide asks macOS to install it. Vintide also recognizes Wine Stable and common Homebrew installations. Advanced users can choose another `wine` executable in Settings.
 
+## First time opening a Windows app
+
+1. Click **Add Windows App** and choose the app's `.exe` file, or drag the file into Vintide.
+2. Click **Open**. Vintide downloads and sets up Wine automatically the first time.
+3. On an Apple Silicon Mac, click **Install Rosetta** if macOS asks. It is a one-time Apple component required by the Wine build.
+
+The Windows app opens in its own window. If the `.exe` is an installer, open it once; Vintide finds the installed app and uses that directly next time.
+
 ## What works
 
 - Add an `.exe` with the file picker or drag and drop

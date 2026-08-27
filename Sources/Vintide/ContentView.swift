@@ -105,9 +105,9 @@ private struct EmptyLibraryView: View {
         ContentUnavailableView {
             Label("No Windows apps", systemImage: "macwindow.badge.plus")
         } description: {
-            Text("Drop an .exe here, or choose one from your Mac.")
+            Text("Choose a Windows .exe to open it. Vintide downloads Wine automatically the first time; on Apple Silicon, confirm the Rosetta prompt if macOS shows it.")
         } actions: {
-            Button("Choose an .exe…", action: add)
+            Button("Choose a Windows .exe…", action: add)
                 .buttonStyle(.borderedProminent)
         }
     }
@@ -135,12 +135,7 @@ private struct EngineStatusRow: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
                 .layoutPriority(1)
-            Spacer(minLength: 8)
-            if store.engine == nil && !store.engineInstallState.isBusy {
-                SettingsLink { Text("Set Up") }
-                    .font(.caption)
-                    .fixedSize(horizontal: true, vertical: false)
-            }
+            Spacer(minLength: 0)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 9)
@@ -148,8 +143,12 @@ private struct EngineStatusRow: View {
     }
 
     private var engineStatusLabel: String {
-        if store.isInstallingRosetta { return "Installing Rosetta…" }
-        return store.engine == nil ? store.engineInstallState.label : "Wine ready"
+        if store.isInstallingRosetta { return "Installing…" }
+        switch store.engineInstallState {
+        case .downloading(let progress): return "Downloading \(Int(progress * 100))%"
+        case .installing: return "Setting up…"
+        default: return store.engine == nil ? "Wine needed" : "Wine ready"
+        }
     }
 }
 
