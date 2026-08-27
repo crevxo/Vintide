@@ -1,0 +1,52 @@
+# Vintide
+
+Vintide opens Windows apps on a Mac through Wine. Choose an `.exe` and it runs. Each app gets its own files and settings, without a Windows desktop or virtual machine.
+
+This early macOS app supplies a small native interface for adding, opening, and removing Windows apps. Wine handles Windows compatibility underneath.
+
+## Run it
+
+Requirements:
+
+- macOS 14 or later
+- Xcode 16 or later
+
+From the project folder:
+
+```sh
+swift run Vintide
+```
+
+To build a double-clickable app:
+
+```sh
+./build-app.sh
+open dist/Vintide.app
+```
+
+The first time you open an `.exe`, Vintide downloads a pinned Wine build and checks it before installation. If Rosetta is missing on an Apple Silicon Mac, Vintide asks macOS to install it. Vintide also recognizes Wine Stable and common Homebrew installations. Advanced users can choose another `wine` executable in Settings.
+
+## What works
+
+- Add an `.exe` with the file picker or drag and drop
+- Keep a separate Wine prefix for each app
+- Pass command-line arguments
+- Download and verify its Wine engine on first use
+- Detect common Wine installations
+- Show launch state and plain errors
+- Remove an app without deleting the original `.exe`
+
+## Before a public release
+
+- Bundle and sign a known-good Wine build so setup is one step
+- Package Vintide as a notarized `.app`
+- Add Windows runtime recipes for common .NET and Visual C++ dependencies
+- Detect Intel-only executables and explain Rosetta requirements
+- Capture a useful per-app log instead of silencing Wine output
+- Add compatibility tests against a published app list
+
+## Icon
+
+The icon is authored in `Supporting/AppIcon.html`. Run `./make-icon.sh` after editing it; the script renders the inline vector and rebuilds `AppIcon.png` and `AppIcon.icns`.
+
+Wine is licensed under LGPL-2.1-or-later. A distributed build must ship the required license notices and preserve the rights that license grants. Vintide's own license has not been chosen yet.
