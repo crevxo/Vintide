@@ -7,7 +7,7 @@ build_dir="$project_dir/.build/release"
 app_dir="$project_dir/dist/Vintide.app"
 
 cd "$project_dir"
-if [[ ! -f "$project_dir/Supporting/AppIcon.icns" || "$project_dir/Supporting/AppIcon.html" -nt "$project_dir/Supporting/AppIcon.icns" ]]; then
+if [[ ! -f "$project_dir/Supporting/AppIcon.icns" || "$project_dir/Supporting/AppIcon.svg" -nt "$project_dir/Supporting/AppIcon.icns" ]]; then
     "$project_dir/make-icon.sh"
 fi
 swift build -c release

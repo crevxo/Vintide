@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#3A1428"/>
+      <stop offset="0.5" stop-color="#220C1A"/>
+      <stop offset="1" stop-color="#12060E"/>
+    </linearGradient>
+    <linearGradient id="wine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0466E"/>
+      <stop offset="0.35" stop-color="#C4143F"/>
+      <stop offset="1" stop-color="#5E0520"/>
+    </linearGradient>
+    <linearGradient id="glassBody" x1="0.08" y1="0" x2="0.92" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="0.32" stop-color="#FFD7E4" stop-opacity="0.62"/>
+      <stop offset="0.62" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.92"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.46" r="0.44">
+      <stop offset="0" stop-color="#FF2E63" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#FF2E63" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <clipPath id="squircle">
+      <rect x="96" y="96" width="832" height="832" rx="186" ry="186"/>
+    </clipPath>
+
+    <!-- hollow interior of the bowl -->
+    <clipPath id="cavity">
+      <path d="M312,272 L712,272 C712,516 640,650 512,672 C384,650 312,516 312,272 Z"/>
+    </clipPath>
+    <clipPath id="glassClip">
+      <path fill-rule="evenodd" d="
+    M302,240
+    L722,240
+    C731,240 736,246 736,256
+    C736,520 668,672 540,696
+    L540,806
+    C540,826 570,828 636,838
+    C682,845 700,857 700,866
+    C700,871 695,874 688,874
+    L336,874
+    C329,874 324,871 324,866
+    C324,857 342,845 388,838
+    C454,828 484,826 484,806
+    L484,696
+    C356,672 288,520 288,256
+    C288,246 293,240 302,240
+    Z
+    M314,272
+    L710,272
+    C710,516 638,650 512,672
+    C386,650 314,516 314,272
+    Z"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <rect x="96" y="96" width="832" height="832" fill="url(#bg)"/>
+    <rect x="96" y="96" width="832" height="832" fill="url(#glow)"/>
+    <rect x="96" y="96" width="832" height="832" fill="url(#topSheen)"/>
+    <path d="M96,772 C260,730 340,816 500,772 C660,728 740,812 928,764 L928,928 L96,928 Z" fill="#FF3D6B" opacity="0.05"/>
+    <path d="M96,838 C280,800 360,876 540,838 C720,800 820,872 928,834 L928,928 L96,928 Z" fill="#FF3D6B" opacity="0.05"/>
+  </g>
+
+  <g transform="translate(0,-22)">
+  <!-- wine, painted inside the hollow -->
+  <g clip-path="url(#cavity)">
+    <rect x="300" y="260" width="424" height="420" fill="#FFFFFF" opacity="0.06"/>
+    <path d="M300,516 C384,472 424,566 512,522 C596,480 640,562 724,518 L724,700 L300,700 Z" fill="#4E0418"/>
+    <path d="M300,430 C380,374 420,472 508,428 C588,388 632,478 724,426 L724,700 L300,700 Z" fill="url(#wine)"/>
+    <path d="M300,430 C380,374 420,472 508,428 C588,388 632,478 724,426" fill="none" stroke="#FF89A9" stroke-opacity="0.85" stroke-width="12" stroke-linecap="round"/>
+    <path d="M348,272 C352,470 396,590 460,664 L398,664 C336,588 306,438 306,272 Z" fill="#FFFFFF" opacity="0.13"/>
+  </g>
+
+  <!-- the glass: one continuous piece, no seams -->
+  <path fill-rule="evenodd" fill="url(#glassBody)" d="
+    M302,240
+    L722,240
+    C731,240 736,246 736,256
+    C736,520 668,672 540,696
+    L540,806
+    C540,826 570,828 636,838
+    C682,845 700,857 700,866
+    C700,871 695,874 688,874
+    L336,874
+    C329,874 324,871 324,866
+    C324,857 342,845 388,838
+    C454,828 484,826 484,806
+    L484,696
+    C356,672 288,520 288,256
+    C288,246 293,240 302,240
+    Z
+    M314,272
+    L710,272
+    C710,516 638,650 512,672
+    C386,650 314,516 314,272
+    Z"/>
+
+  <!-- soft highlight down the left wall of the glass -->
+  <g clip-path="url(#glassClip)"><path d="M296,268 C300,470 340,600 400,676 L378,682 C318,604 282,470 280,268 Z" fill="#FFFFFF" opacity="0.40"/></g>
+</g>
+</svg>

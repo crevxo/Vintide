@@ -49,7 +49,7 @@ The first time you open an `.exe`, Vintide downloads a pinned Wine build and che
 
 ## Icon
 
-The icon is authored in `Supporting/AppIcon.html`. Run `./make-icon.sh` after editing it; the script renders the inline vector and rebuilds `AppIcon.png` and `AppIcon.icns`.
+The icon is authored in `Supporting/AppIcon.svg`. Run `./make-icon.sh` after editing it; the script renders the vector and rebuilds `AppIcon.png` and `AppIcon.icns`.
 
 ## Installer Hand-off
 
