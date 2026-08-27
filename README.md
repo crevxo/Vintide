@@ -34,6 +34,7 @@ The first time you open an `.exe`, Vintide downloads a pinned Wine build and che
 - Download and verify its Wine engine on first use
 - Detect common Wine installations
 - Find the real app after an installer finishes, then open it directly next time
+- Turn a Windows app into a Finder- and Spotlight-visible Mac `.app`
 - Show launch state and plain errors
 - Remove an app without deleting the original `.exe`
 
@@ -53,5 +54,9 @@ The icon is authored in `Supporting/AppIcon.html`. Run `./make-icon.sh` after ed
 ## Installer Hand-off
 
 Open an installer once. When it exits, Vintide compares the app's Windows files before and after installation, filters out uninstallers and helpers, and finds the main executable. The library entry points to that executable from then on, while keeping the original installer path to prevent duplicates.
+
+## Make Mac App
+
+Click **Make Mac App** to create a launcher in `~/Applications/Vintide Apps`. The launcher appears in Finder and Spotlight, opens through Vintide, and can be dragged to the Dock.
 
 Wine is licensed under LGPL-2.1-or-later. A distributed build must ship the required license notices and preserve the rights that license grants. Vintide's own license has not been chosen yet.

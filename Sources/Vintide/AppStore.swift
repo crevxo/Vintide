@@ -25,6 +25,7 @@ final class AppStore: ObservableObject {
     private let libraryURL: URL
     private let runner: WineRunner
     private let engineInstaller: EngineInstaller
+    private let macAppExporter: MacAppExporter
     private var pendingLaunches: Set<WindowsApp.ID> = []
 
     init(supportURL: URL? = nil) {
@@ -37,6 +38,7 @@ final class AppStore: ObservableObject {
         self.libraryURL = resolvedSupportURL.appending(path: "Library.json")
         self.runner = WineRunner(supportURL: resolvedSupportURL)
         self.engineInstaller = EngineInstaller(supportURL: resolvedSupportURL)
+        self.macAppExporter = MacAppExporter()
         let savedEnginePath = UserDefaults.standard.string(forKey: Self.engineDefaultsKey)
         self.preferredEnginePath = savedEnginePath
         let locatedEngine = WineEngine.locate(
@@ -225,6 +227,17 @@ final class AppStore: ObservableObject {
 
     func revealExecutable(_ app: WindowsApp) {
         NSWorkspace.shared.activateFileViewerSelecting([app.executableURL])
+    }
+
+    func makeMacApp(_ app: WindowsApp) {
+        do {
+            let iconURL = Bundle.main.resourceURL?.appending(path: "AppIcon.icns")
+            let appURL = try macAppExporter.export(app, iconURL: iconURL)
+            NSWorkspace.shared.activateFileViewerSelecting([appURL])
+            notice = "\(app.name).app is in Applications › Vintide Apps."
+        } catch {
+            notice = error.localizedDescription
+        }
     }
 
     func refreshEngine() {

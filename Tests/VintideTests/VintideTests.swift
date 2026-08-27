@@ -52,3 +52,32 @@ import Testing
 
     #expect(InstallerHandOff.installedApp(in: prefix, excluding: [], appName: "Acme") == main)
 }
+
+@Test func macAppExporterCreatesLaunchableBundle() throws {
+    let folder = FileManager.default.temporaryDirectory
+        .appending(path: "Vintide-Mac-App-\(UUID().uuidString)", directoryHint: .isDirectory)
+    defer { try? FileManager.default.removeItem(at: folder) }
+
+    let app = WindowsApp(name: "Acme", executablePath: "/Downloads/Acme.exe")
+    let bundleURL = try MacAppExporter(applicationsURL: folder).export(app, iconURL: nil)
+    let infoURL = bundleURL.appending(path: "Contents/Info.plist")
+    let executableURL = bundleURL.appending(path: "Contents/MacOS/Open Acme")
+
+    #expect(FileManager.default.fileExists(atPath: infoURL.path))
+    #expect(FileManager.default.isExecutableFile(atPath: executableURL.path))
+    #expect(try String(contentsOf: executableURL, encoding: .utf8).contains("/Downloads/Acme.exe"))
+}
+
+@Test func macAppExporterDoesNotOverwriteUnrelatedApp() throws {
+    let folder = FileManager.default.temporaryDirectory
+        .appending(path: "Vintide-Mac-App-\(UUID().uuidString)", directoryHint: .isDirectory)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let existing = folder.appending(path: "Acme.app", directoryHint: .isDirectory)
+    try FileManager.default.createDirectory(at: existing, withIntermediateDirectories: true)
+
+    let app = WindowsApp(name: "Acme", executablePath: "/Downloads/Acme.exe")
+    let bundleURL = try MacAppExporter(applicationsURL: folder).export(app, iconURL: nil)
+
+    #expect(bundleURL.lastPathComponent == "Acme (Vintide).app")
+    #expect(FileManager.default.fileExists(atPath: existing.path))
+}

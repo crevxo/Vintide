@@ -181,6 +181,15 @@ private struct AppDetailView: View {
 
                 Button {
                     save()
+                    store.makeMacApp(draft)
+                } label: {
+                    Label("Make Mac App", systemImage: "macwindow.badge.plus")
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.large)
+
+                Button {
+                    save()
                     store.launch(draft)
                 } label: {
                     Label(runButtonTitle, systemImage: "play.fill")
