@@ -132,10 +132,14 @@ private struct EngineStatusRow: View {
             }
             Text(engineStatusLabel)
                 .font(.caption)
-            Spacer()
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .layoutPriority(1)
+            Spacer(minLength: 8)
             if store.engine == nil && !store.engineInstallState.isBusy {
                 SettingsLink { Text("Set Up") }
                     .font(.caption)
+                    .fixedSize(horizontal: true, vertical: false)
             }
         }
         .padding(.horizontal, 12)
