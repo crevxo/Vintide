@@ -26,7 +26,7 @@
     </linearGradient>
 
     <clipPath id="squircle">
-      <rect x="96" y="96" width="832" height="832" rx="186" ry="186"/>
+      <rect width="1024" height="1024" rx="228" ry="228"/>
     </clipPath>
 
     <!-- hollow interior of the bowl -->
@@ -60,9 +60,9 @@
   </defs>
 
   <g clip-path="url(#squircle)">
-    <rect x="96" y="96" width="832" height="832" fill="url(#bg)"/>
-    <rect x="96" y="96" width="832" height="832" fill="url(#glow)"/>
-    <rect x="96" y="96" width="832" height="832" fill="url(#topSheen)"/>
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <rect width="1024" height="1024" fill="url(#glow)"/>
+    <rect width="1024" height="1024" fill="url(#topSheen)"/>
     <path d="M96,772 C260,730 340,816 500,772 C660,728 740,812 928,764 L928,928 L96,928 Z" fill="#FF3D6B" opacity="0.05"/>
     <path d="M96,838 C280,800 360,876 540,838 C720,800 820,872 928,834 L928,928 L96,928 Z" fill="#FF3D6B" opacity="0.05"/>
   </g>
