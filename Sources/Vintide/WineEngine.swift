@@ -58,7 +58,8 @@ final class WineRunner: @unchecked Sendable {
     func launch(
         _ app: WindowsApp,
         engine: WineEngine?,
-        stateChanged: @escaping @Sendable (RunState) -> Void
+        stateChanged: @escaping @Sendable (RunState) -> Void,
+        installedAppFound: @escaping @Sendable (URL) -> Void
     ) throws {
         guard let engine else { throw WineRunnerError.engineMissing }
         guard FileManager.default.fileExists(atPath: app.executablePath) else {
@@ -70,6 +71,9 @@ final class WineRunner: @unchecked Sendable {
             at: prefix,
             withIntermediateDirectories: true
         )
+        let watchedExecutables = InstallerHandOff.shouldWatch(app)
+            ? InstallerHandOff.executablePaths(in: prefix)
+            : nil
 
         let process = Process()
         process.executableURL = engine.executableURL
@@ -83,6 +87,14 @@ final class WineRunner: @unchecked Sendable {
         process.standardOutput = FileHandle.nullDevice
         process.standardError = FileHandle.nullDevice
         process.terminationHandler = { process in
+            if let watchedExecutables,
+               let installedApp = InstallerHandOff.installedApp(
+                   in: prefix,
+                   excluding: watchedExecutables,
+                   appName: app.name
+               ) {
+                installedAppFound(installedApp)
+            }
             stateChanged(process.terminationStatus == 0 ? .idle : .failed("Exited with code \(process.terminationStatus)"))
         }
 

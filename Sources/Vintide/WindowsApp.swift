@@ -4,6 +4,7 @@ struct WindowsApp: Codable, Identifiable, Hashable, Sendable {
     let id: UUID
     var name: String
     var executablePath: String
+    var installerPath: String?
     var arguments: String
     let dateAdded: Date
 
@@ -11,12 +12,14 @@ struct WindowsApp: Codable, Identifiable, Hashable, Sendable {
         id: UUID = UUID(),
         name: String,
         executablePath: String,
+        installerPath: String? = nil,
         arguments: String = "",
         dateAdded: Date = Date()
     ) {
         self.id = id
         self.name = name
         self.executablePath = executablePath
+        self.installerPath = installerPath
         self.arguments = arguments
         self.dateAdded = dateAdded
     }

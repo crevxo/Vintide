@@ -33,6 +33,7 @@ The first time you open an `.exe`, Vintide downloads a pinned Wine build and che
 - Pass command-line arguments
 - Download and verify its Wine engine on first use
 - Detect common Wine installations
+- Find the real app after an installer finishes, then open it directly next time
 - Show launch state and plain errors
 - Remove an app without deleting the original `.exe`
 
@@ -48,5 +49,9 @@ The first time you open an `.exe`, Vintide downloads a pinned Wine build and che
 ## Icon
 
 The icon is authored in `Supporting/AppIcon.html`. Run `./make-icon.sh` after editing it; the script renders the inline vector and rebuilds `AppIcon.png` and `AppIcon.icns`.
+
+## Installer Hand-off
+
+Open an installer once. When it exits, Vintide compares the app's Windows files before and after installation, filters out uninstallers and helpers, and finds the main executable. The library entry points to that executable from then on, while keeping the original installer path to prevent duplicates.
 
 Wine is licensed under LGPL-2.1-or-later. A distributed build must ship the required license notices and preserve the rights that license grants. Vintide's own license has not been chosen yet.

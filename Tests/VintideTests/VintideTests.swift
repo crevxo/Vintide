@@ -21,3 +21,34 @@ import Testing
 @Test func emptyArgumentsStayEmpty() {
     #expect(ArgumentParser.parse("   ").isEmpty)
 }
+
+@Test func installerHandOffRecognizesInstallers() {
+    let installer = WindowsApp(name: "Setup", executablePath: "/Downloads/setup.exe")
+    let portable = WindowsApp(name: "Paint", executablePath: "/Downloads/paint.exe")
+    #expect(InstallerHandOff.shouldWatch(installer))
+    #expect(!InstallerHandOff.shouldWatch(portable))
+}
+
+@Test func installerHandOffPrefersMainProgram() {
+    let main = URL(fileURLWithPath: "/prefix/drive_c/Program Files/Acme/Acme.exe")
+    let updater = URL(fileURLWithPath: "/prefix/drive_c/Program Files/Acme/AcmeUpdater.exe")
+    let system = URL(fileURLWithPath: "/prefix/drive_c/windows/system32/helper.exe")
+
+    #expect(InstallerHandOff.score(main, appName: "Acme") > InstallerHandOff.score(updater, appName: "Acme"))
+    #expect(InstallerHandOff.score(main, appName: "Acme") > InstallerHandOff.score(system, appName: "Acme"))
+}
+
+@Test func installerHandOffFindsNewMainExecutable() throws {
+    let prefix = FileManager.default.temporaryDirectory
+        .appending(path: "Vintide-HandOff-\(UUID().uuidString)", directoryHint: .isDirectory)
+    defer { try? FileManager.default.removeItem(at: prefix) }
+
+    let programFolder = prefix.appending(path: "drive_c/Program Files/Acme", directoryHint: .isDirectory)
+    try FileManager.default.createDirectory(at: programFolder, withIntermediateDirectories: true)
+    let main = programFolder.appending(path: "Acme.exe")
+    let updater = programFolder.appending(path: "AcmeUpdater.exe")
+    try Data().write(to: main)
+    try Data().write(to: updater)
+
+    #expect(InstallerHandOff.installedApp(in: prefix, excluding: [], appName: "Acme") == main)
+}

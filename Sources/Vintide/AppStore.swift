@@ -70,7 +70,9 @@ final class AppStore: ObservableObject {
             return nil
         }
 
-        if let existing = apps.first(where: { $0.executablePath == url.path }) {
+        if let existing = apps.first(where: {
+            $0.executablePath == url.path || $0.installerPath == url.path
+        }) {
             selectedID = existing.id
             return existing
         }
@@ -157,12 +159,29 @@ final class AppStore: ObservableObject {
                 Task { @MainActor in
                     self?.runStates[app.id] = state
                 }
+            } installedAppFound: { [weak self] executableURL in
+                Task { @MainActor in
+                    self?.completeInstallerHandOff(for: app.id, executableURL: executableURL)
+                }
             }
             notice = nil
         } catch {
             runStates[app.id] = .failed(error.localizedDescription)
             notice = error.localizedDescription
         }
+    }
+
+    private func completeInstallerHandOff(for id: WindowsApp.ID, executableURL: URL) {
+        guard let index = apps.firstIndex(where: { $0.id == id }) else { return }
+        var installedApp = apps[index]
+        installedApp.installerPath = installedApp.installerPath ?? installedApp.executablePath
+        installedApp.executablePath = executableURL.path
+        installedApp.arguments = ""
+        if InstallerHandOff.isGenericInstallerName(installedApp.name) {
+            installedApp.name = WindowsApp.suggestedName(for: executableURL)
+        }
+        apps[index] = installedApp
+        notice = "\(installedApp.name) is ready. Vintide will open it directly next time."
     }
 
     private func installEngineAndLaunch(_ app: WindowsApp) {
