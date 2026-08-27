@@ -141,6 +141,7 @@ private final class EngineDownloader: NSObject, URLSessionDownloadDelegate, @unc
     private var session: URLSession?
     private var downloadedURL: URL?
     private var continuation: CheckedContinuation<(URL, URLResponse), Error>?
+    private var lastReportedProgress = -1
 
     init(progressChanged: @escaping @Sendable (Double) -> Void) {
         self.progressChanged = progressChanged
@@ -165,7 +166,11 @@ private final class EngineDownloader: NSObject, URLSessionDownloadDelegate, @unc
         totalBytesExpectedToWrite: Int64
     ) {
         guard totalBytesExpectedToWrite > 0 else { return }
-        progressChanged(Double(totalBytesWritten) / Double(totalBytesExpectedToWrite))
+        let progress = min(max(Double(totalBytesWritten) / Double(totalBytesExpectedToWrite), 0), 1)
+        let percentage = Int(progress * 100)
+        guard percentage > lastReportedProgress else { return }
+        lastReportedProgress = percentage
+        progressChanged(progress)
     }
 
     func urlSession(

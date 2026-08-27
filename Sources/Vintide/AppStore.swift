@@ -4,7 +4,11 @@ import Foundation
 @MainActor
 final class AppStore: ObservableObject {
     @Published var apps: [WindowsApp] = [] {
-        didSet { saveLibrary() }
+        didSet {
+            if !isLoadingLibrary {
+                saveLibrary()
+            }
+        }
     }
     @Published var selectedID: WindowsApp.ID?
     @Published var runStates: [WindowsApp.ID: RunState] = [:]
@@ -27,6 +31,7 @@ final class AppStore: ObservableObject {
     private let engineInstaller: EngineInstaller
     private let macAppExporter: MacAppExporter
     private var pendingLaunches: Set<WindowsApp.ID> = []
+    private var isLoadingLibrary = false
 
     init(supportURL: URL? = nil) {
         let resolvedSupportURL = supportURL ?? FileManager.default.urls(
@@ -37,13 +42,14 @@ final class AppStore: ObservableObject {
         self.supportURL = resolvedSupportURL
         self.libraryURL = resolvedSupportURL.appending(path: "Library.json")
         self.runner = WineRunner(supportURL: resolvedSupportURL)
-        self.engineInstaller = EngineInstaller(supportURL: resolvedSupportURL)
+        let installer = EngineInstaller(supportURL: resolvedSupportURL)
+        self.engineInstaller = installer
         self.macAppExporter = MacAppExporter()
         let savedEnginePath = UserDefaults.standard.string(forKey: Self.engineDefaultsKey)
         self.preferredEnginePath = savedEnginePath
         let locatedEngine = WineEngine.locate(
-            preferredPath: EngineInstaller(supportURL: resolvedSupportURL).isInstalled
-                ? EngineInstaller(supportURL: resolvedSupportURL).wineURL.path
+            preferredPath: installer.isInstalled
+                ? installer.wineURL.path
                 : savedEnginePath
         )
         self.engine = locatedEngine
@@ -251,6 +257,9 @@ final class AppStore: ObservableObject {
               let decoded = try? JSONDecoder().decode([WindowsApp].self, from: data) else {
             return
         }
+
+        isLoadingLibrary = true
+        defer { isLoadingLibrary = false }
         apps = decoded
     }
 
