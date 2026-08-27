@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vintide app icon</title>
 <style>
-  * { box-sizing: border-box; }
   html, body { width: 1024px; height: 1024px; margin: 0; overflow: hidden; background: transparent; }
   svg { display: block; width: 1024px; height: 1024px; }
 </style>
@@ -13,38 +12,15 @@
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Vintide app icon">
   <defs>
-    <clipPath id="plate-clip">
-      <rect x="100" y="100" width="824" height="824" rx="184"/>
-    </clipPath>
-    <filter id="plate-shadow" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse">
-      <feDropShadow dx="0" dy="38" stdDeviation="30" flood-color="#0c0e10" flood-opacity="0.30"/>
-    </filter>
-    <filter id="object-shadow" x="200" y="100" width="700" height="700" filterUnits="userSpaceOnUse">
-      <feDropShadow dx="18" dy="24" stdDeviation="18" flood-color="#111315" flood-opacity="0.32"/>
+    <filter id="shadow" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="28" stdDeviation="26" flood-color="#111315" flood-opacity="0.28"/>
     </filter>
   </defs>
 
-  <g filter="url(#plate-shadow)">
-    <rect x="100" y="100" width="824" height="824" rx="184" fill="#23262a"/>
-    <path d="M603 100H740C842 100 924 182 924 284V740C924 842 842 924 740 924H603Z" fill="#e8e9e7"/>
-    <rect x="101" y="101" width="822" height="822" rx="183" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="3"/>
-  </g>
-
-  <g clip-path="url(#plate-clip)">
-    <path d="M205 443L666 385V555L205 501Z" fill="#b3291e" fill-opacity="0.44"/>
-    <rect x="318" y="291" width="286" height="538" rx="28" fill="#111315" opacity="0.36"/>
-
-    <path d="M324 227H558C585 227 606 248 606 275V717C606 744 585 765 558 765H324C297 765 276 744 276 717V275C276 248 297 227 324 227ZM363 331C344 331 328 347 328 366V626C328 645 344 661 363 661H519C538 661 554 645 554 626V366C554 347 538 331 519 331Z" fill="#b3291e" filter="url(#object-shadow)" fill-rule="evenodd"/>
-    <path d="M324 227H558C585 227 606 248 606 275V717C606 744 585 765 558 765H324C297 765 276 744 276 717V275C276 248 297 227 324 227Z" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="4"/>
-
-    <g filter="url(#object-shadow)">
-      <rect x="440" y="382" width="330" height="260" rx="18" fill="#f4f4f1" stroke="#111315" stroke-opacity="0.20" stroke-width="3"/>
-      <path d="M458 382H752C762 382 770 390 770 400V436H440V400C440 390 448 382 458 382Z" fill="#b3291e"/>
-      <rect x="478" y="492" width="190" height="12" fill="#c9ccca"/>
-      <rect x="478" y="526" width="126" height="12" fill="#c9ccca"/>
-      <rect x="459" y="400" width="7" height="224" fill="#ffffff" fill-opacity="0.32"/>
-    </g>
-  </g>
+  <rect x="100" y="100" width="824" height="824" rx="184" fill="#24272b" filter="url(#shadow)"/>
+  <rect x="286" y="238" width="340" height="548" rx="42" fill="none" stroke="#b3291e" stroke-width="72"/>
+  <rect x="440" y="365" width="340" height="294" rx="24" fill="#f3f4f2" filter="url(#shadow)"/>
+  <path d="M464 365H756C769 365 780 376 780 389V433H440V389C440 376 451 365 464 365Z" fill="#b3291e"/>
 </svg>
 </body>
 </html>
