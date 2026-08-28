@@ -1,0 +1,23 @@
+name: Release Vintide
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build app
+        run: ./build-app.sh
+      - name: Package app
+        run: ditto -c -k --sequesterRsrc --keepParent dist/Vintide.app dist/Vintide.app.zip
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: gh release create --repo crevxo/Vintide-releases "${GITHUB_REF_NAME}" dist/Vintide.app.zip --generate-notes

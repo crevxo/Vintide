@@ -22,6 +22,12 @@ import Testing
     #expect(ArgumentParser.parse("   ").isEmpty)
 }
 
+@Test func versionComparisonHandlesReleaseTags() {
+    #expect(Version("v0.2.0") > Version("0.1"))
+    #expect(Version("1.0") == Version("1.0.0"))
+    #expect(Version("1.0.0") > Version("1.0.0-beta"))
+}
+
 @Test func executableFinderShowsNewestFilesFirst() throws {
     let folder = FileManager.default.temporaryDirectory
         .appending(path: "Vintide-Executables-\(UUID().uuidString)", directoryHint: .isDirectory)

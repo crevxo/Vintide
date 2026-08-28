@@ -23,6 +23,9 @@ final class AppStore: ObservableObject {
     @Published private(set) var engineInstallState: EngineInstallState
     @Published var needsRosettaConfirmation = false
     @Published private(set) var isInstallingRosetta = false
+    @Published private(set) var update: AppUpdate?
+    @Published private(set) var isCheckingForUpdate = false
+    @Published var isUpdateAvailable = false
 
     private static let engineDefaultsKey = "preferredWineExecutable"
     private let supportURL: URL
@@ -250,6 +253,31 @@ final class AppStore: ObservableObject {
         let installedPath = engineInstaller.isInstalled ? engineInstaller.wineURL.path : preferredEnginePath
         engine = WineEngine.locate(preferredPath: installedPath)
         engineInstallState = engine == nil ? .notInstalled : .ready
+    }
+
+    func checkForUpdates() {
+        guard !isCheckingForUpdate else { return }
+        isCheckingForUpdate = true
+        let currentVersion = Bundle.main.object(
+            forInfoDictionaryKey: "CFBundleShortVersionString"
+        ) as? String ?? "0.0.0"
+
+        Task {
+            defer { isCheckingForUpdate = false }
+            do {
+                if let update = try await UpdateChecker.latest(currentVersion: currentVersion) {
+                    self.update = update
+                    isUpdateAvailable = true
+                }
+            } catch {
+                // Updates are optional; a failed check should not interrupt launching an app.
+            }
+        }
+    }
+
+    func openUpdate() {
+        guard let update else { return }
+        NSWorkspace.shared.open(update.releaseURL)
     }
 
     private func loadLibrary() {

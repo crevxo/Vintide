@@ -36,6 +36,12 @@ struct ContentView: View {
         } message: {
             Text("Apple's Rosetta component lets the Wine engine run on this Mac. macOS installs it once for all compatible apps.")
         }
+        .alert("Update available", isPresented: $store.isUpdateAvailable) {
+            Button("Open Release") { store.openUpdate() }
+            Button("Later", role: .cancel) {}
+        } message: {
+            Text("Vintide \(store.update?.version ?? "") is ready to download.")
+        }
     }
 
     private var sidebar: some View {
@@ -332,6 +338,19 @@ struct EngineSettingsView: View {
 
     var body: some View {
         Form {
+            Section("Updates") {
+                HStack {
+                    Text(store.update == nil ? "Version \(currentVersion)" : "Version \(store.update?.version ?? currentVersion) available")
+                    Spacer()
+                    if store.isCheckingForUpdate {
+                        ProgressView()
+                            .controlSize(.small)
+                    } else {
+                        Button("Check Now") { store.checkForUpdates() }
+                    }
+                }
+            }
+
             LabeledContent("Wine") {
                 VStack(alignment: .trailing, spacing: 8) {
                     Text(store.engineDescription)
@@ -353,5 +372,9 @@ struct EngineSettingsView: View {
                 .foregroundStyle(.secondary)
         }
         .formStyle(.grouped)
+    }
+
+    private var currentVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"
     }
 }

@@ -9,6 +9,7 @@ struct VintideApp: App {
             ContentView(store: store)
                 .frame(minWidth: 760, minHeight: 480)
                 .tint(Color(red: 0.70, green: 0.16, blue: 0.11))
+                .task { store.checkForUpdates() }
         }
         .windowStyle(.titleBar)
         .commands {
