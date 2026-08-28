@@ -222,6 +222,7 @@ final class AppStore: ObservableObject {
 
     func update(_ app: WindowsApp) {
         guard let index = apps.firstIndex(where: { $0.id == app.id }) else { return }
+        guard apps[index] != app else { return }
         apps[index] = app
     }
 

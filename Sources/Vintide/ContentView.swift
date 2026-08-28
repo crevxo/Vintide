@@ -133,7 +133,11 @@ private struct EmptyLibraryView: View {
                 }
             }
         }
-        .onAppear { nearbyExecutables = ExecutableFinder.nearbyExecutables() }
+        .task {
+            nearbyExecutables = await Task.detached(priority: .utility) {
+                ExecutableFinder.nearbyExecutables()
+            }.value
+        }
     }
 
     private var description: String {

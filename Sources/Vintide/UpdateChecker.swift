@@ -11,6 +11,7 @@ enum UpdateChecker {
     static func latest(currentVersion: String) async throws -> AppUpdate? {
         let url = URL(string: "https://api.github.com/repos/\(repository)/releases/latest")!
         var request = URLRequest(url: url)
+        request.timeoutInterval = 10
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         request.setValue("Vintide/\(currentVersion)", forHTTPHeaderField: "User-Agent")
 
