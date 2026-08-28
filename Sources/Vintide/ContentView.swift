@@ -69,7 +69,7 @@ struct ContentView: View {
             AppDetailView(store: store, app: app)
                 .id(app.id)
         } else {
-            EmptyLibraryView(add: store.chooseExecutable)
+            EmptyLibraryView(store: store)
         }
     }
 
@@ -99,17 +99,39 @@ struct ContentView: View {
 }
 
 private struct EmptyLibraryView: View {
-    let add: () -> Void
+    @ObservedObject var store: AppStore
+    @State private var nearbyExecutables: [URL] = []
 
     var body: some View {
         ContentUnavailableView {
             Label("No Windows apps", systemImage: "macwindow.badge.plus")
         } description: {
-            Text("Choose a Windows .exe to open it. Vintide downloads Wine automatically the first time; on Apple Silicon, confirm the Rosetta prompt if macOS shows it.")
+            Text(description)
         } actions: {
-            Button("Choose a Windows .exe…", action: add)
-                .buttonStyle(.borderedProminent)
+            VStack(spacing: 10) {
+                Button("Choose a Windows .exe…", action: store.chooseExecutable)
+                    .buttonStyle(.borderedProminent)
+
+                if !nearbyExecutables.isEmpty {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Found on your Mac")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        ForEach(nearbyExecutables, id: \.self) { url in
+                            Button(url.lastPathComponent) {
+                                store.openExecutable(url)
+                            }
+                            .buttonStyle(.link)
+                        }
+                    }
+                }
+            }
         }
+        .onAppear { nearbyExecutables = ExecutableFinder.nearbyExecutables() }
+    }
+
+    private var description: String {
+        "Choose a Windows .exe, or open one Vintide found in Downloads or on your Desktop. Vintide downloads Wine automatically the first time you open an app."
     }
 }
 
@@ -124,7 +146,6 @@ private struct EngineStatusRow: View {
                 } else {
                     ProgressView()
                 }
-                
             } else {
                 Circle()
                     .fill(store.engine == nil ? Color.secondary : Color.green)

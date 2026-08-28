@@ -24,11 +24,11 @@ To build a double-clickable app:
 open dist/Vintide.app
 ```
 
-The first time you open an `.exe`, Vintide downloads a pinned Wine build and checks it before installation. If Rosetta is missing on an Apple Silicon Mac, Vintide asks macOS to install it. Vintide also recognizes Wine Stable and common Homebrew installations. Advanced users can choose another `wine` executable in Settings.
+The first time you open an `.exe`, Vintide downloads a pinned Wine build and checks it before installation. There is no manual Wine setup. If Rosetta is missing on an Apple Silicon Mac, Vintide asks macOS to install it. Vintide also recognizes Wine Stable and common Homebrew installations. Advanced users can choose another `wine` executable in Settings.
 
 ## First time opening a Windows app
 
-1. Click **Add Windows App** and choose the app's `.exe` file, or drag the file into Vintide.
+1. Choose the app's `.exe` with **Add Windows App**, drag it into Vintide, or select one Vintide finds in Downloads or on your Desktop.
 2. Click **Open**. Vintide downloads and sets up Wine automatically the first time.
 3. On an Apple Silicon Mac, click **Install Rosetta** if macOS asks. It is a one-time Apple component required by the Wine build.
 
@@ -41,6 +41,7 @@ The Windows app opens in its own window. If the `.exe` is an installer, open it 
 - Pass command-line arguments
 - Download and verify its Wine engine on first use
 - Detect common Wine installations
+- Find recent Windows `.exe` files in Downloads and on the Desktop
 - Find the real app after an installer finishes, then open it directly next time
 - Turn a Windows app into a Finder- and Spotlight-visible Mac `.app`
 - Show launch state and plain errors

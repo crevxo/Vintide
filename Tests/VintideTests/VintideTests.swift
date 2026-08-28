@@ -22,6 +22,27 @@ import Testing
     #expect(ArgumentParser.parse("   ").isEmpty)
 }
 
+@Test func executableFinderShowsNewestFilesFirst() throws {
+    let folder = FileManager.default.temporaryDirectory
+        .appending(path: "Vintide-Executables-\(UUID().uuidString)", directoryHint: .isDirectory)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+    let older = folder.appending(path: "Older.exe")
+    let newer = folder.appending(path: "Newer.EXE")
+    try Data().write(to: older)
+    try Data().write(to: newer)
+    try FileManager.default.setAttributes(
+        [.modificationDate: Date(timeIntervalSinceNow: -60)],
+        ofItemAtPath: older.path
+    )
+
+    #expect(
+        ExecutableFinder.executables(in: [folder]).map(\.lastPathComponent)
+            == [newer.lastPathComponent, older.lastPathComponent]
+    )
+}
+
 @Test func installerHandOffRecognizesInstallers() {
     let installer = WindowsApp(name: "Setup", executablePath: "/Downloads/setup.exe")
     let portable = WindowsApp(name: "Paint", executablePath: "/Downloads/paint.exe")
