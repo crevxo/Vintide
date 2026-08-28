@@ -36,7 +36,7 @@ The Windows app opens in its own window. If the `.exe` is an installer, open it 
 
 ## Updates
 
-Vintide checks the latest GitHub Release when it opens. When a newer version is available, it offers the release page for the signed app download. The app checks the public `crevxo/Vintide-releases` repository so the source repository can remain private.
+Vintide checks the latest GitHub Release when it opens. When a newer version is available, it offers the release page for the app download. The app checks the public `crevxo/Vintide-releases` repository so the source repository can remain private.
 
 Create `crevxo/Vintide-releases` as a public, empty repository. Add a `RELEASES_TOKEN` Actions secret to the private source repository; it must be allowed to create releases in the public releases repository. Pushing a version tag such as `v0.2.0` then builds and attaches `Vintide.app.zip` to that public release.
 
