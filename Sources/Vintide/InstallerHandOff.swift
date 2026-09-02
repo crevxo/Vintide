@@ -35,12 +35,19 @@ enum InstallerHandOff {
         appName: String
     ) -> URL? {
         let newPaths = executablePaths(in: prefixURL).subtracting(previousPaths)
-        return newPaths
-            .map(URL.init(fileURLWithPath:))
-            .map { ($0, score($0, appName: appName)) }
-            .filter { $0.1 > 0 }
-            .max { $0.1 < $1.1 }?
-            .0
+        let candidates = newPaths.compactMap { path -> (url: URL, score: Int)? in
+            let url = URL(fileURLWithPath: path)
+            let score = score(url, appName: appName)
+            return score > 0 ? (url, score) : nil
+        }
+        return candidates
+            .sorted {
+                $0.score == $1.score
+                    ? $0.url.path.localizedStandardCompare($1.url.path) == .orderedAscending
+                    : $0.score > $1.score
+            }
+            .first?
+            .url
     }
 
     static func score(_ url: URL, appName: String) -> Int {

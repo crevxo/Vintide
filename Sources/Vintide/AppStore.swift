@@ -164,6 +164,11 @@ final class AppStore: ObservableObject {
         }
     }
 
+    func cancelRosettaInstallation() {
+        pendingLaunches.removeAll()
+        needsRosettaConfirmation = false
+    }
+
     private func launchWithAvailableEngine(_ app: WindowsApp) {
         do {
             try runner.launch(app, engine: engine) { [weak self] state in

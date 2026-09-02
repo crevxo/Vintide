@@ -71,10 +71,7 @@ struct MacAppExporter {
 
         try sign(stagingURL)
 
-        if fileManager.fileExists(atPath: destinationURL.path) {
-            try fileManager.removeItem(at: destinationURL)
-        }
-        try fileManager.moveItem(at: stagingURL, to: destinationURL)
+        try replaceItem(at: destinationURL, with: stagingURL, fileManager: fileManager)
         return destinationURL
     }
 
@@ -114,6 +111,24 @@ struct MacAppExporter {
         process.waitUntilExit()
         guard process.terminationStatus == 0 else {
             throw MacAppExporterError.couldNotCreateApp
+        }
+    }
+
+    private func replaceItem(at destinationURL: URL, with stagingURL: URL, fileManager: FileManager) throws {
+        guard fileManager.fileExists(atPath: destinationURL.path) else {
+            try fileManager.moveItem(at: stagingURL, to: destinationURL)
+            return
+        }
+
+        let backupURL = applicationsURL
+            .appending(path: ".Vintide-Backup-\(UUID().uuidString).app", directoryHint: .isDirectory)
+        try fileManager.moveItem(at: destinationURL, to: backupURL)
+        do {
+            try fileManager.moveItem(at: stagingURL, to: destinationURL)
+            try? fileManager.removeItem(at: backupURL)
+        } catch {
+            try? fileManager.moveItem(at: backupURL, to: destinationURL)
+            throw error
         }
     }
 

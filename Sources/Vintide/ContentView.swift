@@ -32,7 +32,7 @@ struct ContentView: View {
         }
         .alert("Rosetta is required", isPresented: $store.needsRosettaConfirmation) {
             Button("Install Rosetta") { store.installRosetta() }
-            Button("Cancel", role: .cancel) {}
+            Button("Cancel", role: .cancel) { store.cancelRosettaInstallation() }
         } message: {
             Text("Apple's Rosetta component lets the Wine engine run on this Mac. macOS installs it once for all compatible apps.")
         }

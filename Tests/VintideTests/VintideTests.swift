@@ -80,6 +80,21 @@ import Testing
     #expect(InstallerHandOff.installedApp(in: prefix, excluding: [], appName: "Acme") == main)
 }
 
+@Test func installerHandOffBreaksTiesByPath() throws {
+    let prefix = FileManager.default.temporaryDirectory
+        .appending(path: "Vintide-HandOff-\(UUID().uuidString)", directoryHint: .isDirectory)
+    defer { try? FileManager.default.removeItem(at: prefix) }
+
+    let folder = prefix.appending(path: "drive_c/Program Files/Acme", directoryHint: .isDirectory)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    let alpha = folder.appending(path: "Alpha.exe")
+    let beta = folder.appending(path: "Beta.exe")
+    try Data().write(to: alpha)
+    try Data().write(to: beta)
+
+    #expect(InstallerHandOff.installedApp(in: prefix, excluding: [], appName: "Other") == alpha)
+}
+
 @Test func macAppExporterCreatesLaunchableBundle() throws {
     let folder = FileManager.default.temporaryDirectory
         .appending(path: "Vintide-Mac-App-\(UUID().uuidString)", directoryHint: .isDirectory)

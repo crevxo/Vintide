@@ -18,5 +18,8 @@ cp "$project_dir/Supporting/Info.plist" "$app_dir/Contents/Info.plist"
 cp "$project_dir/Supporting/AppIcon.icns" "$app_dir/Contents/Resources/AppIcon.icns"
 cp "$project_dir/THIRD_PARTY_NOTICES.md" "$app_dir/Contents/Resources/THIRD_PARTY_NOTICES.md"
 
+build_number="$(git rev-list --count HEAD 2>/dev/null || echo 1)"
+/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $build_number" "$app_dir/Contents/Info.plist"
+
 codesign --force --sign - "$app_dir"
 echo "$app_dir"

@@ -116,10 +116,7 @@ struct EngineInstaller: Sendable {
 
         let engineParentURL = engineFolderURL.deletingLastPathComponent()
         try fileManager.createDirectory(at: engineParentURL, withIntermediateDirectories: true)
-        if fileManager.fileExists(atPath: engineFolderURL.path) {
-            try fileManager.removeItem(at: engineFolderURL)
-        }
-        try fileManager.moveItem(at: stagedEngineURL, to: engineFolderURL)
+        try replaceEngine(at: engineFolderURL, with: stagedEngineURL, fileManager: fileManager)
     }
 
     private static func sha256(of url: URL) throws -> String {
@@ -133,6 +130,24 @@ struct EngineInstaller: Sendable {
             hash.update(data: data)
         }
         return hash.finalize().map { String(format: "%02x", $0) }.joined()
+    }
+
+    private func replaceEngine(at destinationURL: URL, with stagingURL: URL, fileManager: FileManager) throws {
+        guard fileManager.fileExists(atPath: destinationURL.path) else {
+            try fileManager.moveItem(at: stagingURL, to: destinationURL)
+            return
+        }
+
+        let backupURL = destinationURL.deletingLastPathComponent()
+            .appending(path: ".Vintide-Engine-Backup-\(UUID().uuidString)", directoryHint: .isDirectory)
+        try fileManager.moveItem(at: destinationURL, to: backupURL)
+        do {
+            try fileManager.moveItem(at: stagingURL, to: destinationURL)
+            try? fileManager.removeItem(at: backupURL)
+        } catch {
+            try? fileManager.moveItem(at: backupURL, to: destinationURL)
+            throw error
+        }
     }
 }
 
