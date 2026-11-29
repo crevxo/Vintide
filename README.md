@@ -1,6 +1,6 @@
 # Vintide
 
-Vintide opens Windows apps on a Mac through Wine. Choose an `.exe` and it runs. Each app gets its own files and settings, without a Windows desktop or virtual machine.
+Vintide opens Windows apps on a Mac through Wine. Choose an `.exe` and it runs. Each app gets its own files and settings.
 
 This early macOS app supplies a small native interface for adding, opening, and removing Windows apps. Wine handles Windows compatibility underneath.
 
@@ -24,7 +24,7 @@ To build a double-clickable app:
 open dist/Vintide.app
 ```
 
-The first time you open an `.exe`, Vintide downloads a pinned Wine build and checks it before installation. There is no manual Wine setup. If Rosetta is missing on an Apple Silicon Mac, Vintide asks macOS to install it. Vintide also recognizes Wine Stable and common Homebrew installations. Advanced users can choose another `wine` executable in Settings.
+The first time you open an `.exe`, Vintide downloads a pinned Wine build and checks it before installation. If Rosetta is missing on an Apple Silicon Mac, Vintide asks macOS to install it. Vintide also recognizes Wine Stable and common Homebrew installations. Advanced users can choose another `wine` executable in Settings.
 
 ## First time opening a Windows app
 
