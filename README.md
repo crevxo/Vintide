@@ -40,6 +40,8 @@ Vintide checks the latest GitHub Release when it opens. When a newer version is 
 
 Create `crevxo/Vintide-releases` as a public, empty repository. Add a `RELEASES_TOKEN` Actions secret to the private source repository; it must be allowed to create releases in the public releases repository. Pushing a version tag such as `v0.2.0` then builds and attaches `Vintide.app.zip` to that public release.
 
+To include the first-open guide, run `./Tools/make-dmg.sh` on the tagged checkout and attach `dist/Vintide.dmg` to the same release. Use `--no-build` to package an existing release build.
+
 ## What works
 
 - Add an `.exe` with the file picker or drag and drop
